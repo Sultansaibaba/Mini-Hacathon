@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Hacathon</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app" id="app">
+        <header>
+            <div class="brand">
+                <div class="logo">MS</div>
+                <div>
+                    <div class="title"><strong>Mini Social</strong></div>
+                    <div class="small-muted">A tiny front-end social feed</div>
+                </div>
+            </div>
+            <div class="controls">
+                <div class="searchbar">
+                    <input id="searchInput" type="search" placeholder="Search posts...">
+                    <select id="sortSelect" title="Sort">
+                        <option value="latest">Latest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="liked">Most Liked</option>
+                    </select>
+                </div>
+                <button id="themeBtn" class="btn">🌙</button>
+                <div id="userWrap" class="small-muted">Not logged in</div>
+                <button id="authBtn" class="btn">Login / Signup</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="createArea" class="create" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div class="small-muted">Posting as <strong id="postingAs"></strong></div>
+                    <div class="small-muted">(<span id="charCount">0</span> chars)</div>
+                </div>
+                <div class="gap"></div>
+                <textarea id="postText" placeholder="What's happening?"></textarea>
+                <div class="row">
+                    <input id="postMedia" type="file" accept="image/*,video/*">
+                    <button id="postBtn" class="btn">Post</button>
+                </div>
+            </div>
+
+            <section class="feed" id="feed">
+                <article class="post">
+                    <div class="meta">
+                        <div class="who">
+
+                            <div class="avatar">S</div>
+                            <div><strong>System</strong>
+                                <div class="time">23/11/2025, 03:32:03</div>
+                            </div>
+                        </div>
+
+                        <div class="small-muted">id_o96cum7</div>
+                    </div>
+
+                    <div class="content">You can add an image via its URL and edit or delete your
+                        own posts.</div>
+
+
+
+                    <div class="actions">
+                        <div class="like " data-id="id_o96cum7">❤
+                            <span class="likes-count">2</span>
+                        </div>
+                        <div class="btn ghost" data-edit="id_o96cum7">Edit</div>
+
+                        <div class="btn ghost" data-del="id_o96cum7">Delete</div>
+                    </div>
+                </article>
+                <article class="post">
+                    <div class="meta">
+                        <div class="who">
+
+                            <div class="avatar">S</div>
+                            <div><strong>System</strong>
+                                <div class="time">23/11/2025, 02:32:03</div>
+                            </div>
+                        </div>
+                        <div class="small-muted">id_gz4bj3h</div>
+                    </div>
+
+                    <div class="content">Welcome to your Mini Social feed! This is a sample post.
+                        Try creating one.</div>
+
+
+
+                    <div class="actions">
+                        <div class="like " data-id="id_gz4bj3h">❤
+                            <span class="likes-count">1</span>
+                        </div>
+                        <div class="btn ghost" data-edit="id_gz4bj3h">Edit</div>
+                        <div class="btn ghost" data-del="id_gz4bj3h">Delete</div>
+                    </div>
+                </article>
+            </section>
+
+        </main>
+
+        <footer>Built with HTML, CSS &amp; JavaScript • Mobile friendly • LocalStorage</footer>
+    </div>
+
+    <!-- Modals: Auth, Edit, Confirm -->
+    <div id="authOverlay" class="overlay">
+        <div class="modal">
+            <h3 id="authTitle">Login</h3>
+            <div class="form-row">
+                <label>Email</label>
+                <input id="authEmail" type="email">
+            </div>
+            <div class="form-row">
+                <label>Password</label>
+                <input id="authPassword" type="password">
+            </div>
+            <div id="signupExtra" style="display:none">
+                <div class="form-row">
+                    <label>Display name</label>
+                    <input id="authName" type="text">
+                </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+                <div>
+                    <button id="toggleAuth" class="btn ghost">Switch to Signup</button>
+                </div>
+                <div>
+                    <button id="authClose" class="btn">Close</button>
+                    <button id="authSubmit" class="btn">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="editOverlay" class="overlay">
+        <div class="modal">
+            <h3>Edit Post</h3>
+            <div class="form-row"><label>Text</label><textarea id="editText" rows="4"></textarea></div>
+            <div class="form-row"><label>Image URL</label><input id="editImage"></div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button id="editCancel"
+                    class="btn">Cancel</button><button id="editSave" class="btn">Save</button></div>
+        </div>
+    </div>
+
+    <div id="confirmOverlay" class="overlay">
+        <div class="modal">
+            <h3 id="confirmMsg">Are you sure?</h3>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button id="confirmNo"
+                    class="btn">No</button><button id="confirmYes" class="btn">Yes</button></div>
+        </div>
+    </div>
+
+
+    <script src="index.js"></script>
+
+
+</body>
+
+</html>
